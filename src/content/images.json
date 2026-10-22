@@ -799,6 +799,26 @@
   "alpha": false,
   "avif": "hero-pit-wall-phone-620.avif"
  },
+ "assets/pit-stop/img/hero-pit-wall.jpg#phonewide": {
+  "file": "reskin/assets/pit-stop/img/hero-pit-wall.jpg",
+  "crop": [
+   379,
+   0,
+   1251,
+   858
+  ],
+  "width": 872,
+  "height": 858,
+  "variants": [
+   {
+    "w": 872,
+    "h": 858,
+    "file": "hero-pit-wall-phonewide-872.webp"
+   }
+  ],
+  "alpha": false,
+  "avif": "hero-pit-wall-phonewide-872.avif"
+ },
  "assets/pit-stop/img/lifestyle-02.jpg#phone": {
   "file": "reskin/assets/pit-stop/img/lifestyle-02.jpg",
   "crop": [

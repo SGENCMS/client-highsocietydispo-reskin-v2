@@ -23,15 +23,26 @@
    Phones: the picture is drawn 12% taller than the section and anchored to its foot, which lifts her face into the
    top of the screen, clear of the type in the bottom half (only sky is lost above her) */
 .hero__photo { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 112%; object-position: 23% 40%; object-fit: cover; }
-/* portrait phones draw the phone crop (x 300-920 of the panorama): 35% shows the same slice as 23% of the whole did,
-   within about 10px at every phone from 320 to 430 wide */
-@media (max-width: 767.98px) and (orientation: portrait) { .hero__photo { object-position: 35% 40%; } }
+/* portrait phones (owner, 2026-10-22, a reference crop): the wide phone crop (x 379-1251 of the panorama, nearly square:
+   her at the left edge, the whole PIT STOP gantry, the stands) at the top of the screen, the full width, its own shape,
+   running up under the clear bar; its lower part fades into the black ground, where the type sits */
+@media (max-width: 767.98px) and (orientation: portrait) {
+  .hero__photo {
+    top: 0; bottom: auto; height: auto; aspect-ratio: 872 / 858; object-position: 50% 50%;
+    -webkit-mask: linear-gradient(180deg, #000 68%, transparent 100%); mask: linear-gradient(180deg, #000 68%, transparent 100%);
+  }
+}
 /* the reskin's scrim, black only. Phones: light over her face at the top, dark from the middle down, where the type is */
 .hero__scrim {
   position: absolute; inset: 0;
   background:
     radial-gradient(ellipse 90% 34% at 50% 70%, color-mix(in srgb, var(--k) 62%, transparent), transparent 76%),
     linear-gradient(180deg, color-mix(in srgb, var(--k) 44%, transparent) 0%, color-mix(in srgb, var(--k) 10%, transparent) 16%, color-mix(in srgb, var(--k) 26%, transparent) 32%, color-mix(in srgb, var(--k) 78%, transparent) 52%, color-mix(in srgb, var(--k) 90%, transparent) 74%, color-mix(in srgb, var(--k) 94%, transparent) 100%);
+}
+/* portrait phones: the photo ends near the screen's middle and the type sits on the black, so the scrim only shades
+   the top, under the clear bar's logo and buttons */
+@media (max-width: 767.98px) and (orientation: portrait) {
+  .hero__scrim { background: linear-gradient(180deg, color-mix(in srgb, var(--k) 44%, transparent) 0%, color-mix(in srgb, var(--k) 10%, transparent) 14%, transparent 24%); }
 }
 /* phones: no action bar over the hero (it slides in once the hero has scrolled past, site.js), so the hero runs down to
    the screen's foot; without scripts the bar always shows and the hero keeps the usual space above it. Short screens

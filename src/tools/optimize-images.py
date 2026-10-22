@@ -145,7 +145,11 @@ for rel in FILES:
 # The hero's phone crop is also the age gate's phone photo, the first screen's largest picture on a phone: it gets an
 # AVIF beside its WebP (q55: 41.9 KB vs 65 KB; speed audit 2026-10-22: Lighthouse mobile LCP about -450 ms; rendered
 # against the WebP SSIM 0.99, mean difference 1.6/255). h.picture() offers it as a typed source, the WebP the fallback.
+# The hero on a portrait phone (owner, 2026-10-22, a reference crop: "for mobile hero, can we crop the image like this"):
+# a wider, nearly square slice, x 379-1251 at the full height (her at the left edge, the whole PIT STOP gantry and the
+# stands), drawn at the top of the screen at the full width and faded into the black below. The age gate keeps 'phone'.
 CROPS = [('assets/pit-stop/img/hero-pit-wall.jpg', 'phone', (300, 0, 920, 858), 55),
+         ('assets/pit-stop/img/hero-pit-wall.jpg', 'phonewide', (379, 0, 1251, 858), 55),
          ('assets/pit-stop/img/lifestyle-02.jpg', 'phone', (335, 0, 1435, 1063), None)]
 for k, name, box, avif_q in CROPS:
     rel = images[k]['file']; im = Image.open(os.path.join(SRC, rel)).convert('RGB').crop(box)

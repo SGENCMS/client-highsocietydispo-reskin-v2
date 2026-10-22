@@ -24,14 +24,16 @@ export function render(c, h) {
   const later = names.slice(5).concat(names.slice(0, 5));
   // the photo is painted wider than the screen (cover on a 2000x858 panorama): its sizes follow the section's height
   const photoSizes = 'max(100vw, calc(100vh * 2.34))';   // the photo runs up under the clear bar: the full screen high
-  // portrait phones get the panorama's phone crop (x 300-920 of 2000, full height): drawn at 112% of the section's
-  // height plus the bar it runs under (the screen less the dock), so its width is that height x 1.12 x 620/858
+  // the ticker band is painted content that fills the hero's foot (data-fill: check.mjs counts it for the empty-band
+  // rule); on portrait phones the photo ends near the middle, so without it the band under the buttons read as empty
+  // portrait phones get the panorama's wide phone crop (x 379-1251 of 2000, full height; owner, 2026-10-22): drawn at
+  // the top of the screen at the full width (01-hero.css), so it is 100vw wide
   const phoneMedia = '(max-width: 767.98px) and (orientation: portrait)';
-  const phoneSizes = 'max(100vw, calc((100vh - 64px) * .81))';
+  const phoneSizes = '100vw';
   return `
 <section class="slide slide--first theme-black hero" id="${meta.id}" aria-labelledby="hero-h" data-slide="${meta.order}">
   <div class="slide__bg hero__bg" aria-hidden="true">
-    ${h.picture('assets/pit-stop/img/hero-pit-wall.jpg', 'assets/pit-stop/img/hero-pit-wall.jpg#phone', { media: '(min-width: 768px), (orientation: landscape)', alt: '', cls: 'hero__photo', sizes: photoSizes, mobileSizes: phoneSizes, eager: true, priority: true, extra: { 'data-photo': true, 'data-fill': true, 'data-lcp': true, 'data-lcp-media': phoneMedia } })}
+    ${h.picture('assets/pit-stop/img/hero-pit-wall.jpg', 'assets/pit-stop/img/hero-pit-wall.jpg#phonewide', { media: '(min-width: 768px), (orientation: landscape)', alt: '', cls: 'hero__photo', sizes: photoSizes, mobileSizes: phoneSizes, eager: true, priority: true, extra: { 'data-photo': true, 'data-fill': true, 'data-lcp': true, 'data-lcp-media': phoneMedia } })}
     <div class="hero__scrim"></div>
   </div>
   <div class="slide__inner hero__inner">
@@ -46,7 +48,7 @@ export function render(c, h) {
     </div>
     ${h.slot('iryvf')}${h.slot('im4qg')}
   </div>
-  <div class="hero__type">
+  <div class="hero__type" data-fill>
     ${ticker('ticker--big hero__ticker', names)}
     ${ticker('ticker--big ticker--outline ticker--rev hero__ticker', later)}
     <span class="motion-band" data-motion-toggle data-label="${h.esc(c.ui.pauseMotion)}"></span>
