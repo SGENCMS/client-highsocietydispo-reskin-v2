@@ -57,7 +57,9 @@ export function makeHelpers({ content, images, origin }) {
     const dl = d.variants[d.variants.length - 1];
     // a phone file with an AVIF twin (optimize-images.py) is offered as a typed source after the desktop one: browsers
     // that read AVIF take it, the others the <img>'s WebP
-    const avif = m.avif ? `<source${attrs({ type: 'image/avif', srcset: `assets/${m.avif} ${m.width}w`, sizes: mobileSizes, width: m.width, height: m.height })}>` : '';
+    // (m.avif: one file at the record's width, or a list of {w, file} variants)
+    const avifSet = !m.avif ? '' : Array.isArray(m.avif) ? m.avif.map((x) => `assets/${x.file} ${x.w}w`).join(', ') : `assets/${m.avif} ${m.width}w`;
+    const avif = m.avif ? `<source${attrs({ type: 'image/avif', srcset: avifSet, sizes: mobileSizes, width: m.width, height: m.height })}>` : '';
     return `<picture><source${attrs({ media, srcset: set(d), sizes, width: d.width, height: d.height })}>${avif}${img(mobileUrl, { alt, sizes: mobileSizes, cls, eager, priority, extra })}</picture>`;
   };
 

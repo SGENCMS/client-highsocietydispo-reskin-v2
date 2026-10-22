@@ -137,20 +137,12 @@ for rel in FILES:
     images[k] = {'file': rel, 'width': W, 'height': H, 'variants': variants, 'alpha': bool(has_alpha)}
 
 # art-directed crops: one region of a source, kept at its full resolution, under its own key ("<key>#<name>").
-# The hero's race-day panorama (2000x858) on a portrait phone shows a slice about 420-560px wide: the crop holds that
-# slice (x 300-920, every phone 320-430 wide), so a phone loads ~620px instead of the 2000px panorama.
 # The Join photo (1600x1063, cover, object-position 67%) on a portrait phone shows at most ~1100 source px of its width:
 # the crop x 335-1435 (335 = 67% of the 500px it drops) puts every visible pixel where it was (speed audit, 2026-10-22:
 # 254 KB -> 166 KB on every phone)
-# The hero's phone crop is also the age gate's phone photo, the first screen's largest picture on a phone: it gets an
-# AVIF beside its WebP (q55: 41.9 KB vs 65 KB; speed audit 2026-10-22: Lighthouse mobile LCP about -450 ms; rendered
-# against the WebP SSIM 0.99, mean difference 1.6/255). h.picture() offers it as a typed source, the WebP the fallback.
-# The hero on a portrait phone (owner, 2026-10-22, a reference crop: "for mobile hero, can we crop the image like this"):
-# a wider, nearly square slice, x 379-1251 at the full height (her at the left edge, the whole PIT STOP gantry and the
-# stands), drawn at the top of the screen at the full width and faded into the black below. The age gate keeps 'phone'.
-CROPS = [('assets/pit-stop/img/hero-pit-wall.jpg', 'phone', (300, 0, 920, 858), 55),
-         ('assets/pit-stop/img/hero-pit-wall.jpg', 'phonewide', (379, 0, 1251, 858), 55),
-         ('assets/pit-stop/img/lifestyle-02.jpg', 'phone', (335, 0, 1435, 1063), None)]
+# (The hero's own phone crops, x 300-920 and the wide x 379-1251, were replaced on 2026-10-22 by the owner's phone hero,
+# derived:owner-hero-mobile below, which the hero and the age gate share.)
+CROPS = [('assets/pit-stop/img/lifestyle-02.jpg', 'phone', (335, 0, 1435, 1063), None)]
 for k, name, box, avif_q in CROPS:
     rel = images[k]['file']; im = Image.open(os.path.join(SRC, rel)).convert('RGB').crop(box)
     fn = '%s-%s-%d.webp' % (slug(rel), name, im.size[0])
@@ -160,6 +152,25 @@ for k, name, box, avif_q in CROPS:
         fa = '%s-%s-%d.avif' % (slug(rel), name, im.size[0])
         im.save(os.path.join(OUT, fa), 'AVIF', quality=avif_q, speed=4); tout += os.path.getsize(os.path.join(OUT, fa))
         images[k + '#' + name]['avif'] = fa
+
+# the owner's phone hero (2026-10-22, "can you try this?": assets/source/derived/owner-hero-mobile.png, 1170x2532, one
+# 390x844 screen at 3x: the race-day photo recomposed, PIT STOP over her head, faded to black by 57% of its height).
+# Shipped cut just under its last non-black row (the hero's ground is black below it), as WebP and AVIF at 780 (2x) and
+# 1170 (3x) wide; h.picture() offers the AVIF as a typed source
+OWNER_HERO = 'derived/owner-hero-mobile.png'
+_im = Image.open(os.path.join(SRC, OWNER_HERO)).convert('RGBA')
+_flat = Image.new('RGB', _im.size, (0, 0, 0)); _flat.paste(_im, mask=_im.getchannel('A'))
+_lit = [y for y in range(_flat.size[1]) if max(_flat.crop((0, y, _flat.size[0], y + 1)).getextrema(), key=lambda e: e[1])[1] > 3]
+_cut = min(_flat.size[1], (max(_lit) // 4 + 2) * 4)
+_flat = _flat.crop((0, 0, _flat.size[0], _cut))
+_ov, _oa = [], []
+for w in (780, 1170):
+    r = _flat if w == _flat.size[0] else _flat.resize((w, round(_cut * w / _flat.size[0])), Image.LANCZOS)
+    fw, fa = 'owner-hero-mobile-%d.webp' % w, 'owner-hero-mobile-%d.avif' % w
+    r.save(os.path.join(OUT, fw), 'WEBP', quality=80, method=6); r.save(os.path.join(OUT, fa), 'AVIF', quality=55, speed=4)
+    tout += os.path.getsize(os.path.join(OUT, fw)) + os.path.getsize(os.path.join(OUT, fa))
+    _ov.append({'w': r.size[0], 'h': r.size[1], 'file': fw}); _oa.append({'w': r.size[0], 'h': r.size[1], 'file': fa})
+images['derived:owner-hero-mobile'] = {'file': OWNER_HERO, 'cut': _cut, 'width': _flat.size[0], 'height': _cut, 'variants': _ov, 'avif': _oa, 'alpha': False}
 
 # vector redraws made by their own tools into assets/optimized/, listed under "derived:<file>" (owner, 2026-10-22: the
 # reviews' Google Rating badge, a soft 324x95 raster, redrawn sharp by src/tools/build-google-badge.py)

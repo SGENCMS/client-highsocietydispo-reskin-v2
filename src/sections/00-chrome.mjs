@@ -93,7 +93,7 @@ export function render(c, h) {
   const A = c.ageGate;
   // the reskin's gate: its race-day cover behind (the hero's own <picture>, same sources and sizes, so the browser reuses
   // the file the hero loads), the reskin's scrim, the ink panel in front
-  const agegatePhoto = h.picture('assets/pit-stop/img/hero-pit-wall.jpg', 'assets/pit-stop/img/hero-pit-wall.jpg#phone', { media: '(min-width: 768px), (orientation: landscape)', alt: '', cls: 'agegate__photo', sizes: 'max(100vw, calc(100vh * 2.34))', mobileSizes: 'max(100vw, calc((100vh - 64px) * .81))', eager: true });
+  const agegatePhoto = h.picture('assets/pit-stop/img/hero-pit-wall.jpg', 'derived:owner-hero-mobile', { media: '(min-width: 768px), (orientation: landscape)', alt: '', cls: 'agegate__photo', sizes: 'max(100vw, calc(100vh * 2.34))', mobileSizes: '100vw', eager: true });
   const agegate = `<div class="dialog agegate" id="agegate" role="dialog" aria-modal="true" aria-label="${h.esc(A.aria)}" aria-describedby="agegate-title" hidden>
   <div class="agegate__bg" aria-hidden="true">${agegatePhoto}<div class="agegate__scrim"></div></div>
   <div class="dialog__panel theme-black">

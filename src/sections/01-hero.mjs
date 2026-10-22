@@ -26,14 +26,14 @@ export function render(c, h) {
   const photoSizes = 'max(100vw, calc(100vh * 2.34))';   // the photo runs up under the clear bar: the full screen high
   // the ticker band is painted content that fills the hero's foot (data-fill: check.mjs counts it for the empty-band
   // rule); on portrait phones the photo ends near the middle, so without it the band under the buttons read as empty
-  // portrait phones get the panorama's wide phone crop (x 379-1251 of 2000, full height; owner, 2026-10-22): drawn at
-  // the top of the screen at the full width (01-hero.css), so it is 100vw wide
+  // portrait phones get the owner's phone hero (2026-10-22, "can you try this?": the race-day photo recomposed for a
+  // 390x844 screen, faded to black): drawn at the top of the screen at the full width (01-hero.css), so it is 100vw wide
   const phoneMedia = '(max-width: 767.98px) and (orientation: portrait)';
   const phoneSizes = '100vw';
   return `
 <section class="slide slide--first theme-black hero" id="${meta.id}" aria-labelledby="hero-h" data-slide="${meta.order}">
   <div class="slide__bg hero__bg" aria-hidden="true">
-    ${h.picture('assets/pit-stop/img/hero-pit-wall.jpg', 'assets/pit-stop/img/hero-pit-wall.jpg#phonewide', { media: '(min-width: 768px), (orientation: landscape)', alt: '', cls: 'hero__photo', sizes: photoSizes, mobileSizes: phoneSizes, eager: true, priority: true, extra: { 'data-photo': true, 'data-fill': true, 'data-lcp': true, 'data-lcp-media': phoneMedia } })}
+    ${h.picture('assets/pit-stop/img/hero-pit-wall.jpg', 'derived:owner-hero-mobile', { media: '(min-width: 768px), (orientation: landscape)', alt: '', cls: 'hero__photo', sizes: photoSizes, mobileSizes: phoneSizes, eager: true, priority: true, extra: { 'data-photo': true, 'data-fill': true, 'data-lcp': true, 'data-lcp-media': phoneMedia } })}
     <div class="hero__scrim"></div>
   </div>
   <div class="slide__inner hero__inner">

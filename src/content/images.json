@@ -779,46 +779,6 @@
   ],
   "svg": true
  },
- "assets/pit-stop/img/hero-pit-wall.jpg#phone": {
-  "file": "reskin/assets/pit-stop/img/hero-pit-wall.jpg",
-  "crop": [
-   300,
-   0,
-   920,
-   858
-  ],
-  "width": 620,
-  "height": 858,
-  "variants": [
-   {
-    "w": 620,
-    "h": 858,
-    "file": "hero-pit-wall-phone-620.webp"
-   }
-  ],
-  "alpha": false,
-  "avif": "hero-pit-wall-phone-620.avif"
- },
- "assets/pit-stop/img/hero-pit-wall.jpg#phonewide": {
-  "file": "reskin/assets/pit-stop/img/hero-pit-wall.jpg",
-  "crop": [
-   379,
-   0,
-   1251,
-   858
-  ],
-  "width": 872,
-  "height": 858,
-  "variants": [
-   {
-    "w": 872,
-    "h": 858,
-    "file": "hero-pit-wall-phonewide-872.webp"
-   }
-  ],
-  "alpha": false,
-  "avif": "hero-pit-wall-phonewide-872.avif"
- },
  "assets/pit-stop/img/lifestyle-02.jpg#phone": {
   "file": "reskin/assets/pit-stop/img/lifestyle-02.jpg",
   "crop": [
@@ -834,6 +794,37 @@
     "w": 1100,
     "h": 1063,
     "file": "lifestyle-02-phone-1100.webp"
+   }
+  ],
+  "alpha": false
+ },
+ "derived:owner-hero-mobile": {
+  "file": "derived/owner-hero-mobile.png",
+  "cut": 1612,
+  "width": 1170,
+  "height": 1612,
+  "variants": [
+   {
+    "w": 780,
+    "h": 1075,
+    "file": "owner-hero-mobile-780.webp"
+   },
+   {
+    "w": 1170,
+    "h": 1612,
+    "file": "owner-hero-mobile-1170.webp"
+   }
+  ],
+  "avif": [
+   {
+    "w": 780,
+    "h": 1075,
+    "file": "owner-hero-mobile-780.avif"
+   },
+   {
+    "w": 1170,
+    "h": 1612,
+    "file": "owner-hero-mobile-1170.avif"
    }
   ],
   "alpha": false

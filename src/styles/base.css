@@ -149,7 +149,9 @@ body.is-locked { overflow: hidden; }
 .agegate__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 15% 40%; transform: scale(1.12); transform-origin: 50% 24%; }
 /* the panorama in a portrait half: she sits at 22% of it; portrait phones draw the phone crop, framed on her face */
 @media (min-width: 768px) and (max-width: 1023.98px) and (orientation: portrait) { .agegate__photo { object-position: 22% 40%; } }
-@media (max-width: 767.98px) and (orientation: portrait) { .agegate__photo { object-position: 50% 16%; transform: scale(1.08); transform-origin: 50% 20%; } }
+/* portrait phones: the owner's phone hero (the hero's own file, so it loads once), framed on the PIT STOP gantry and her
+   face (22% down: on the short 360x640 band her face stays in) */
+@media (max-width: 767.98px) and (orientation: portrait) { .agegate__photo { object-position: 50% 22%; transform: none; } }
 .agegate__scrim { position: absolute; inset: 0; background: radial-gradient(ellipse 62% 48% at 50% 50%, rgba(3, 4, 4, .55), transparent 72%), linear-gradient(180deg, rgba(3, 4, 4, .72), rgba(3, 4, 4, .45) 40%, rgba(3, 4, 4, .92)); }
 .agegate .dialog__panel { grid-column: 2; width: 100%; height: 100%; max-height: none; justify-content: center; text-align: left; align-items: stretch; border: 0; box-shadow: none; }
 .agegate .dialog__panel::before { position: absolute; top: 0; left: 0; right: 0; }
