@@ -212,12 +212,13 @@
   .locations__foot .locations__order { align-self: center; }
 }
 
-/* the desktop store list: a subtle red hairline between the names (owner, 2026-10-22: "can we have subtle red line
-   dividers in between location names here"). Drawn in the list's 2px gap, so no row moves and the list keeps its
-   height; it starts on the names' left edge and runs to the list's right edge; the brand red at 45% on the ink */
+/* the desktop store list: a subtle hairline between the names (owner, 2026-10-22: "can we have subtle red line
+   dividers in between location names here", then "make the row lines here gray": the tokens' hairline grey, white at
+   14% on the ink, as the footer's label rules and the cards). Drawn in the list's 2px gap, so no row moves and the
+   list keeps its height; it starts on the names' left edge and runs to the list's right edge */
 @media (min-width: 1024px) {
   .locations__pick { position: relative; }
-  .locations__pick + .locations__pick::before { content: ""; position: absolute; left: 16px; right: 0; top: -1.5px; height: 1px; background: color-mix(in srgb, var(--red) 45%, transparent); pointer-events: none; }
+  .locations__pick + .locations__pick::before { content: ""; position: absolute; left: 16px; right: 0; top: -1.5px; height: 1px; background: var(--line); pointer-events: none; }
 }
 
 /* very tall desktop screens (1000px tall and up: 1920x1080, 1920x1200): the store names' rows keep growing with the
