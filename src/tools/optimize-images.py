@@ -9,7 +9,7 @@ reskin page uses ("assets/in-pages/hot_deals.webp") or "brand:<path>" for a bran
 
   python3 -I src/tools/optimize-images.py
 """
-import json, os, re, shutil
+import hashlib, json, os, re, shutil
 from PIL import Image
 
 
@@ -84,8 +84,10 @@ FILES = [
 # the owner's tone-down (2026-10-23: "not as if there is a race event going on, just the beautiful storefront without
 # people"; on the Join photo only the truss arc and the race car go): AI edits (fal Nano Banana Pro, independently
 # reviewed, fitted back onto each original's 1600x1063 frame by labs/imagery/toned-down/) stand in for these sources
-# under the same keys, file names and widths, so every crop and object-position stays measured on the same frame
-TONED = {'reskin/assets/pit-stop/img/%s.jpg' % n: 'derived/toned/%s.png' % n for n in ('lifestyle-02', 'scene-birch-run', 'scene-east-lansing', 'scene-big-rapids', 'scene-charlotte', 'scene-lenox', 'scene-mount-pleasant', 'scene-saline', 'scene-new-buffalo')}
+# under the same keys and widths, so every crop and object-position stays measured on the same frame. Their file names
+# carry the first 8 hex of the toned file's md5 (slug below): the first republish kept the old names and a browser tab
+# opened before it went on showing the race-day photos, so every new version of a toned photo gets new URLs
+TONED ={'reskin/assets/pit-stop/img/%s.jpg' % n: 'derived/toned/%s.png' % n for n in ('lifestyle-02', 'scene-birch-run', 'scene-east-lansing', 'scene-big-rapids', 'scene-charlotte', 'scene-lenox', 'scene-mount-pleasant', 'scene-saline', 'scene-new-buffalo')}
 
 
 def key_of(rel):
@@ -95,7 +97,9 @@ def key_of(rel):
 def slug(rel):
     s = re.sub(r'\.[a-z0-9]+$', '', rel.split('/', 1)[1].split('/')[-1])
     s = re.sub(r'[^A-Za-z0-9]+', '-', s).strip('-').lower()
-    return ('brand-' if rel.startswith('brand/') else '') + s
+    s = ('brand-' if rel.startswith('brand/') else '') + s
+    if rel in TONED: s += '-' + hashlib.md5(open(os.path.join(SRC, TONED[rel]), 'rb').read()).hexdigest()[:8]
+    return s
 
 
 def svg_size(p):
