@@ -281,7 +281,8 @@
     "file": "scene-birch-run-1600.webp"
    }
   ],
-  "alpha": false
+  "alpha": false,
+  "toned": "derived/toned/scene-birch-run.png"
  },
  "assets/pit-stop/img/scene-east-lansing.jpg": {
   "file": "reskin/assets/pit-stop/img/scene-east-lansing.jpg",
@@ -309,7 +310,8 @@
     "file": "scene-east-lansing-1600.webp"
    }
   ],
-  "alpha": false
+  "alpha": false,
+  "toned": "derived/toned/scene-east-lansing.png"
  },
  "assets/pit-stop/img/scene-big-rapids.jpg": {
   "file": "reskin/assets/pit-stop/img/scene-big-rapids.jpg",
@@ -337,7 +339,8 @@
     "file": "scene-big-rapids-1600.webp"
    }
   ],
-  "alpha": false
+  "alpha": false,
+  "toned": "derived/toned/scene-big-rapids.png"
  },
  "assets/pit-stop/img/scene-charlotte.jpg": {
   "file": "reskin/assets/pit-stop/img/scene-charlotte.jpg",
@@ -365,7 +368,8 @@
     "file": "scene-charlotte-1600.webp"
    }
   ],
-  "alpha": false
+  "alpha": false,
+  "toned": "derived/toned/scene-charlotte.png"
  },
  "assets/pit-stop/img/scene-lenox.jpg": {
   "file": "reskin/assets/pit-stop/img/scene-lenox.jpg",
@@ -393,7 +397,8 @@
     "file": "scene-lenox-1600.webp"
    }
   ],
-  "alpha": false
+  "alpha": false,
+  "toned": "derived/toned/scene-lenox.png"
  },
  "assets/pit-stop/img/scene-mount-pleasant.jpg": {
   "file": "reskin/assets/pit-stop/img/scene-mount-pleasant.jpg",
@@ -421,7 +426,8 @@
     "file": "scene-mount-pleasant-1600.webp"
    }
   ],
-  "alpha": false
+  "alpha": false,
+  "toned": "derived/toned/scene-mount-pleasant.png"
  },
  "assets/pit-stop/img/scene-saline.jpg": {
   "file": "reskin/assets/pit-stop/img/scene-saline.jpg",
@@ -449,7 +455,8 @@
     "file": "scene-saline-1600.webp"
    }
   ],
-  "alpha": false
+  "alpha": false,
+  "toned": "derived/toned/scene-saline.png"
  },
  "assets/pit-stop/img/scene-new-buffalo.jpg": {
   "file": "reskin/assets/pit-stop/img/scene-new-buffalo.jpg",
@@ -477,7 +484,8 @@
     "file": "scene-new-buffalo-1600.webp"
    }
   ],
-  "alpha": false
+  "alpha": false,
+  "toned": "derived/toned/scene-new-buffalo.png"
  },
  "assets/pit-stop/img/lifestyle-01.jpg": {
   "file": "reskin/assets/pit-stop/img/lifestyle-01.jpg",
@@ -523,7 +531,8 @@
     "file": "lifestyle-02-1600.webp"
    }
   ],
-  "alpha": false
+  "alpha": false,
+  "toned": "derived/toned/lifestyle-02.png"
  },
  "assets/pit-stop/img/hero-pit-wall.jpg": {
   "file": "reskin/assets/pit-stop/img/hero-pit-wall.jpg",

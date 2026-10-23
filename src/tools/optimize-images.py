@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """optimize-images.py - web-sized WebP derivatives of the reskin's own images (and the brand card's logo files).
 
-The pictures are used as they are (same files, no edits, no crops): JPEG/PNG are re-encoded to WebP and capped at
+The pictures are used as they are (same files, no edits, no crops; the toned-down photos, TONED below, are the
+owner's exception): JPEG/PNG are re-encoded to WebP and capped at
 the widths the layout can show; a WebP already at or under a width is copied byte for byte (re-encoding it would only
 lose quality); SVG ships with the same shapes, its straight-line path data written compactly (below). Writes assets/optimized/* and src/content/images.json, keyed by the path the
 reskin page uses ("assets/in-pages/hot_deals.webp") or "brand:<path>" for a brand card file.
@@ -80,6 +81,13 @@ FILES = [
 ]
 
 
+# the owner's tone-down (2026-10-23: "not as if there is a race event going on, just the beautiful storefront without
+# people"; on the Join photo only the truss arc and the race car go): AI edits (fal Nano Banana Pro, independently
+# reviewed, fitted back onto each original's 1600x1063 frame by labs/imagery/toned-down/) stand in for these sources
+# under the same keys, file names and widths, so every crop and object-position stays measured on the same frame
+TONED = {'reskin/assets/pit-stop/img/%s.jpg' % n: 'derived/toned/%s.png' % n for n in ('lifestyle-02', 'scene-birch-run', 'scene-east-lansing', 'scene-big-rapids', 'scene-charlotte', 'scene-lenox', 'scene-mount-pleasant', 'scene-saline', 'scene-new-buffalo')}
+
+
 def key_of(rel):
     return rel.split('/', 1)[1] if rel.startswith('reskin/') else 'brand:' + rel.split('/', 1)[1]
 
@@ -101,8 +109,8 @@ def svg_size(p):
 
 images = {}; tin = tout = 0
 for rel in FILES:
-    p = os.path.join(SRC, rel)
-    if not os.path.exists(p): raise SystemExit('missing source file: ' + rel)
+    p = os.path.join(SRC, TONED.get(rel, rel))
+    if not os.path.exists(p): raise SystemExit('missing source file: ' + TONED.get(rel, rel))
     k, stem, ext = key_of(rel), slug(rel), rel.rsplit('.', 1)[1].lower()
     tin += os.path.getsize(p)
     if ext == 'svg':
@@ -135,6 +143,7 @@ for rel in FILES:
         if w2 == W: break
     variants.sort(key=lambda v: v['w'])
     images[k] = {'file': rel, 'width': W, 'height': H, 'variants': variants, 'alpha': bool(has_alpha)}
+    if rel in TONED: images[k]['toned'] = TONED[rel]
 
 # art-directed crops: one region of a source, kept at its full resolution, under its own key ("<key>#<name>").
 # The Join photo (1600x1063, cover, object-position 67%) on a portrait phone shows at most ~1100 source px of its width:
@@ -144,7 +153,7 @@ for rel in FILES:
 # derived:owner-hero-mobile below, which the hero and the age gate share.)
 CROPS = [('assets/pit-stop/img/lifestyle-02.jpg', 'phone', (335, 0, 1435, 1063), None)]
 for k, name, box, avif_q in CROPS:
-    rel = images[k]['file']; im = Image.open(os.path.join(SRC, rel)).convert('RGB').crop(box)
+    rel = images[k]['file']; im = Image.open(os.path.join(SRC, TONED.get(rel, rel))).convert('RGB').crop(box)
     fn = '%s-%s-%d.webp' % (slug(rel), name, im.size[0])
     im.save(os.path.join(OUT, fn), 'WEBP', quality=80, method=6); tout += os.path.getsize(os.path.join(OUT, fn))
     images[k + '#' + name] = {'file': rel, 'crop': list(box), 'width': im.size[0], 'height': im.size[1], 'variants': [{'w': im.size[0], 'h': im.size[1], 'file': fn}], 'alpha': False}
